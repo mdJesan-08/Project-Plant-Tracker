@@ -1,11 +1,12 @@
 console.log("Hello from logicJs");
 
-function getBtn(id)
+// getting element
+function getEle(id)
 {
     return document.getElementById(id);
 }
 
-
+// make selected
 function makeSelected(id)
 {
     id.addEventListener("click",function(){
@@ -20,13 +21,33 @@ function makeSelected(id)
     })
 
 }
-const allBtn = getBtn("all");
-const thriveBtn = getBtn("thriving");
-const struggleBtn = getBtn("struggle");
 
-console.log(allBtn,thriveBtn,struggleBtn);
 
+function showTotalCnt(){
+    const totalCnt = getEle("total-cnt");
+    const allCard = getEle("all-cards");
+    totalCnt.innerText = allCard.children.length;
+
+}
+
+// getting the buttons
+const allBtn = getEle("all");
+const thriveBtn = getEle("thriving");
+const struggleBtn = getEle("struggle");
+
+
+
+// button toggling
 makeSelected(thriveBtn);
 makeSelected(allBtn);
 makeSelected(struggleBtn);
+
+// showing total cnt
+showTotalCnt();
+
+
+
+
+
+
 
